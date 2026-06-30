@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jatin Tuteja — Cold Outreach Playbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #090B0F;
+  --bg2:        #0F1218;
+  --bg3:        #151820;
+  --surface:    #1C2030;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.04);
+  --violet:     #7C6FE8;
+  --violet-soft:rgba(124,111,232,0.12);
+  --violet-glow:rgba(124,111,232,0.06);
+  --cream:      #F0EDE8;
+  --cream2:     rgba(240,237,232,0.7);
+  --cream3:     rgba(240,237,232,0.38);
+  --teal:       #3DBFA0;
+  --teal-soft:  rgba(61,191,160,0.1);
+  --amber:      #E8A84A;
+  --amber-soft: rgba(232,168,74,0.1);
+  --red:        #E05252;
+  --red-soft:   rgba(224,82,82,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 820px; margin: 0 auto; padding: 0 32px 100px; }
+
+.cover { position: relative; margin: 0 -32px; padding: 80px 64px 64px; background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--border); }
+.cover-noise { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; }
+.cover-gradient { position: absolute; top: -150px; right: -150px; width: 700px; height: 700px; background: radial-gradient(circle at 75% 25%, rgba(124,111,232,0.09) 0%, transparent 60%); pointer-events: none; }
+.cover-gradient-2 { position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle at 20% 80%, rgba(61,191,160,0.05) 0%, transparent 60%); pointer-events: none; }
+.cover-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--violet); border: 1px solid rgba(124,111,232,0.3); background: rgba(124,111,232,0.06); padding: 5px 12px; border-radius: 2px; margin-bottom: 28px; position: relative; }
+.cover-tag::before { content:''; width:5px; height:5px; background:var(--violet); border-radius:50%; flex-shrink:0; }
+.cover h1 { font-family: 'Instrument Serif', serif; font-size: 54px; line-height: 1.1; color: var(--cream); margin-bottom: 8px; position: relative; letter-spacing: -0.5px; }
+.cover h1 em { color: var(--violet); font-style: italic; }
+.cover-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cream3); letter-spacing: 1.5px; margin-bottom: 48px; position: relative; }
+.cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; position: relative; }
+.cover-meta-item { background: var(--bg2); padding: 16px 20px; }
+.cover-meta-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 5px; }
+.cover-meta-val { font-size: 13px; color: var(--cream2); font-weight: 500; }
+.warning-strip { background: rgba(124,111,232,0.06); border: 1px solid rgba(124,111,232,0.2); border-radius: 4px; padding: 18px 24px; margin: 40px 0 0; display: flex; gap: 16px; align-items: flex-start; }
+.warning-icon { font-size: 18px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.warning-text { font-size: 13px; color: var(--cream2); line-height: 1.65; }
+.warning-text strong { color: var(--violet); font-weight: 600; }
+
+.section { margin-top: 72px; }
+.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.section-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--violet); flex-shrink: 0; margin-top: 3px; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--cream); letter-spacing: -0.3px; flex: 1; }
+.section-sublabel { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); }
+
+.snapshot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.snapshot-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 20px 22px; }
+.snapshot-card.wide { grid-column: span 2; }
+.snapshot-card-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 10px; }
+.snapshot-card-body { font-size: 13.5px; color: var(--cream2); line-height: 1.65; }
+.snapshot-card-body strong { color: var(--cream); font-weight: 600; }
+
+.insight { background: var(--bg2); border-left: 2px solid var(--violet); border-radius: 0 6px 6px 0; padding: 18px 22px; margin: 16px 0; }
+.insight-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+.insight p { font-size: 13px; color: var(--cream2); line-height: 1.7; }
+
+.tier-block { margin-bottom: 28px; }
+.tier-label { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tier-badge { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid; }
+.tier-badge.primary { color: var(--violet); border-color: rgba(124,111,232,0.35); background: var(--violet-soft); }
+.tier-badge.secondary { color: var(--teal); border-color: rgba(61,191,160,0.3); background: var(--teal-soft); }
+.tier-badge.tertiary { color: var(--amber); border-color: rgba(232,168,74,0.3); background: var(--amber-soft); }
+.tier-desc { font-size: 12px; color: var(--cream3); }
+.company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.company-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; position: relative; }
+.company-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 6px 6px 0 0; }
+.company-card.primary::before { background: var(--violet); }
+.company-card.secondary::before { background: var(--teal); }
+.company-card.tertiary::before { background: var(--amber); }
+.company-name { font-weight: 700; font-size: 13.5px; color: var(--cream); margin-bottom: 3px; }
+.company-type { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); margin-bottom: 8px; }
+.company-why { font-size: 12px; color: var(--cream2); line-height: 1.55; }
+.company-pain { margin-top: 8px; font-size: 11px; color: var(--violet); font-family: 'JetBrains Mono', monospace; }
+
+.stakeholder-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.stakeholder-table th { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); text-align: left; padding: 10px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border2); }
+.stakeholder-table th:last-child { border-right: none; }
+.stakeholder-table td { padding: 12px 16px; font-size: 12.5px; color: var(--cream2); border-bottom: 1px solid var(--border2); vertical-align: top; line-height: 1.55; }
+.stakeholder-table tr:last-child td { border-bottom: none; }
+.stakeholder-table td:first-child { font-weight: 700; color: var(--cream); font-size: 13px; white-space: nowrap; }
+.stakeholder-table tr:nth-child(odd) td { background: var(--bg2); }
+.stakeholder-table tr:nth-child(even) td { background: var(--surface); }
+.priority-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot-violet { background: var(--violet); }
+.dot-teal { background: var(--teal); }
+.dot-amber { background: var(--amber); }
+
+.search-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.search-block-header { background: var(--bg3); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.search-block-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); }
+.search-block-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 7px; }
+.search-term { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--cream); }
+.search-term::before { content: '›'; color: var(--violet); font-size: 16px; line-height: 1; flex-shrink: 0; }
+
+.protocol-steps { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.protocol-step { display: grid; grid-template-columns: 48px 1fr; background: var(--bg2); border: 1px solid var(--border); border-bottom: none; position: relative; }
+.protocol-step:first-child { border-radius: 6px 6px 0 0; }
+.protocol-step:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 6px 6px; }
+.step-num { background: var(--bg3); border-right: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: center; padding: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--violet); }
+.step-content { padding: 16px 20px; }
+.step-title { font-weight: 700; font-size: 13.5px; color: var(--cream); margin-bottom: 5px; }
+.step-body { font-size: 12.5px; color: var(--cream2); line-height: 1.65; }
+.step-body strong { color: var(--cream); font-weight: 600; }
+.step-body em { color: var(--violet); font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+.signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.signal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
+.signal-emoji { font-size: 20px; margin-bottom: 8px; line-height: 1; }
+.signal-title { font-weight: 700; font-size: 13px; color: var(--cream); margin-bottom: 4px; }
+.signal-body { font-size: 12px; color: var(--cream2); line-height: 1.6; }
+.signal-example { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--violet); border-left: 2px solid var(--violet); padding-left: 8px; line-height: 1.5; }
+
+.msg-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+.msg-header { background: var(--bg3); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.msg-header-left { display: flex; flex-direction: column; gap: 3px; }
+.msg-title { font-weight: 700; font-size: 13px; color: var(--cream); }
+.msg-subtitle { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--cream3); }
+.msg-char { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(61,191,160,0.2); padding: 3px 8px; border-radius: 2px; }
+.msg-body { padding: 20px 22px; font-size: 13.5px; color: var(--cream2); line-height: 1.8; white-space: pre-wrap; }
+.msg-body .placeholder { color: var(--violet); font-weight: 600; }
+.msg-annotation { background: var(--bg3); border-top: 1px solid var(--border); padding: 12px 20px; display: flex; flex-direction: column; gap: 6px; }
+.msg-annotation-row { display: flex; gap: 10px; align-items: flex-start; font-size: 11.5px; color: var(--cream3); line-height: 1.5; }
+.msg-annotation-row::before { content: '↑'; color: var(--violet); font-size: 12px; flex-shrink: 0; line-height: 1.4; }
+
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.dd-card { border-radius: 6px; overflow: hidden; border: 1px solid; }
+.dd-card.do { border-color: rgba(61,191,160,0.3); }
+.dd-card.dont { border-color: rgba(224,82,82,0.25); }
+.dd-header { padding: 9px 14px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+.dd-card.do .dd-header { background: var(--teal-soft); color: var(--teal); }
+.dd-card.dont .dd-header { background: var(--red-soft); color: var(--red); }
+.dd-body { padding: 14px 16px; background: var(--bg2); }
+.dd-body ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.dd-body li { font-size: 12.5px; color: var(--cream2); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.dd-body li::before { flex-shrink: 0; line-height: 1.5; }
+.dd-card.do .dd-body li::before { content: '✓'; color: var(--teal); }
+.dd-card.dont .dd-body li::before { content: '✗'; color: var(--red); }
+
+.track-table { width: 100%; border-collapse: collapse; }
+.track-table th { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); text-align: left; padding: 10px 14px; background: var(--bg3); border: 1px solid var(--border); border-bottom: 1px solid rgba(124,111,232,0.2); }
+.track-table td { padding: 12px 14px; font-size: 12px; color: var(--cream2); border: 1px solid var(--border2); vertical-align: top; line-height: 1.5; }
+.track-table tr:nth-child(odd) td { background: var(--bg2); }
+.track-table tr:nth-child(even) td { background: var(--surface); }
+.status-pill { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; border: 1px solid; white-space: nowrap; }
+.sp-sent { color: var(--violet); border-color: rgba(124,111,232,0.3); background: var(--violet-soft); }
+.sp-replied { color: var(--teal); border-color: rgba(61,191,160,0.3); background: var(--teal-soft); }
+.sp-dead { color: var(--cream3); border-color: var(--border); background: transparent; }
+.sp-followup { color: var(--amber); border-color: rgba(232,168,74,0.3); background: var(--amber-soft); }
+
+.footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.footer-brand { font-family: 'Instrument Serif', serif; font-size: 22px; color: var(--cream); }
+.footer-brand span { color: var(--violet); }
+.footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--cream3); }
+
+hr.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+.mt-4 { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-gradient"></div>
+  <div class="cover-gradient-2"></div>
+  <div class="cover-tag">Ark Abroad · Confidential Client Document</div>
+  <h1>Cold Outreach<br><em>Playbook</em></h1>
+  <p class="cover-sub">Jatin Kumar Tuteja &nbsp;·&nbsp; Melbourne, Australia &nbsp;·&nbsp; 2026</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Target Role</div>
+      <div class="cover-meta-val">AI / ML Engineer · AI Analyst</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Primary Market</div>
+      <div class="cover-meta-val">AI-adopting product & ML teams, Melbourne</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Visa Status</div>
+      <div class="cover-meta-val">485 · Full Work Rights</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Availability</div>
+      <div class="cover-meta-val">Immediate</div>
+    </div>
+  </div>
+  <div class="warning-strip mt-4">
+    <div class="warning-icon">⚡</div>
+    <div class="warning-text">
+      This is not a LinkedIn optimisation doc — that's done. This playbook is about one thing: <strong>getting into conversations with people who can hire you before a job is ever posted.</strong> Every section is built for execution. Read it once, then use it.
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 01 — SNAPSHOT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">The Snapshot — Know This Before Writing a Single Message</h2>
+    <span class="section-sublabel">Positioning Summary</span>
+  </div>
+
+  <div class="snapshot-grid">
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">The Pitch in One Line</div>
+      <div class="snapshot-card-body"><strong>AI/ML Engineer with a Monash Master of AI and 3+ years shipping production software at Infosys — builds LLM, NLP and computer-vision products and takes them from prototype to live AWS deployment. Melbourne, 485 full work rights, available now.</strong></div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">Why He's Different From Every Other AI Candidate</div>
+      <div class="snapshot-card-body">Most AI grads can train a model in a notebook but have never shipped production code. Most software engineers have never built the ML layer. Jatin has done both — three years of enterprise delivery at Infosys (Angular, GraphQL, CI/CD, 85% test coverage) plus a Master of AI with two shipped projects: a Gemini multimodal web app and a school recommendation system trained on 1,500+ datasets, live on AWS. The intersection — build the AI <em>and</em> put it in production — is exactly what teams adding GenAI features are short on.</div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">Hard Numbers to Use</div>
+      <div class="snapshot-card-body">
+        <strong>60%</strong> — cut manual release effort with CI/CD across 4 microservices<br>
+        <strong>40%</strong> — lowered production defect rates via 85% test coverage<br>
+        <strong>35%</strong> — cut average API response time via GraphQL query optimisation<br>
+        <strong>91%</strong> — user satisfaction on a recommendation system over 1,500+ schools<br>
+        <strong>25%</strong> — reduced UI build time with 15+ reusable Angular components<br><br>
+        <span style="color:var(--violet);">Use one per message. Not all of them. Each number tells a complete story on its own.</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">The Three Roles He's Targeting</div>
+      <div class="snapshot-card-body">
+        <strong>Primary:</strong> AI/ML Engineer · Machine Learning Engineer · Applied AI Engineer<br>
+        <strong>Analyst track:</strong> AI Analyst · AI Operations Analyst · ML/Data Analyst<br>
+        <strong>Stretch:</strong> Founding/Applied Engineer (AI startup) · LLM Engineer · Full-Stack + ML Engineer<br><br>
+        <span style="color:var(--violet);">The AI-Engineer framing opens more doors than "Analyst" alone — it signals he can build and ship, not just report. Lead with it; keep Analyst as the fallback for teams that aren't yet hiring engineers.</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card wide">
+      <div class="snapshot-card-label">The Core Angle — What Every Message Should Communicate</div>
+      <div class="snapshot-card-body">
+        Every company in Melbourne is trying to bolt AI onto their product right now, and the talent pool is split badly: researchers who can't deploy, and engineers who don't understand models. The gap between "we built a demo" and "it's live and reliable in production" is where most AI projects die. Jatin lives in that gap — he's shipped a Gemini-powered multimodal app end to end, deployed a Python/FastAPI recommendation system on AWS, and spent three years writing the CI/CD, testing, and microservice plumbing that keeps real products running. The one message behind every outreach: <strong>"I can build the AI feature and put it in production — I've shipped both the model and the system around it."</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SECTION 02 — 20 TARGET COMPANIES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">20 Companies to Target — With Detail</h2>
+    <span class="section-sublabel">Real Companies · Real Pain · Who to Find</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Strategic Bet Behind This List</div>
+    <p>These 20 are picked on one common thread: they are all building or scaling AI/ML into a real product, and they all need people who can ship it, not just prototype it. Jatin's mix of production engineering plus applied AI is wasted at a pure research lab and underused at a non-tech enterprise — but in a Melbourne AI scale-up or a product team racing to add GenAI features, "can build the model and deploy it" is the exact profile they struggle to hire. Start small and reachable, then widen.</p>
+  </div>
+
+  <!-- TIER 1 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge primary">Tier 1 — Start Here · 8 Companies</span>
+      <span class="tier-desc">AI-native products and ML scale-ups where a founder, CTO or eng/ML lead reads their own DMs</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card primary">
+        <div class="company-name">Heidi Health</div>
+        <div class="company-type">Health AI · Melbourne</div>
+        <div class="company-why">An AI medical-scribe product built on LLM transcription and summarisation, where output reliability is non-negotiable. Jatin's structured-prompt work on Empathy Engine and his 85% test-coverage discipline map directly onto building LLM features you can trust in a clinical setting.</div>
+        <div class="company-pain">Pain: scaling an LLM product where a wrong output is unacceptable — needs engineers who can engineer prompts and ship safely.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Manager / Head of AI · LinkedIn search: "Heidi Health" "AI Engineer"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Maincode</div>
+        <div class="company-type">AI / LLM Lab · Melbourne</div>
+        <div class="company-why">A small Melbourne team building large Australian language models — exactly the environment that values someone who understands both model work and production engineering. His PyTorch + LLM background and shipped-product mindset fit an applied-AI lab that needs hands that span research and delivery.</div>
+        <div class="company-pain">Pain: a lean team building big models needs people who can move between ML and real engineering without dropping either.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Founder / Lead Engineer · LinkedIn search: "Maincode" Melbourne</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Eliiza (Mantel Group)</div>
+        <div class="company-type">AI / ML Consultancy · Cremorne</div>
+        <div class="company-why">Delivers ML and AI solutions into enterprise clients, which means the work is constantly the prototype-to-production handoff. Jatin has done that handoff himself — built models and deployed them on AWS — so he can be useful on a client engagement from week one.</div>
+        <div class="company-pain">Pain: client AI projects stall between proof-of-concept and a deployed, maintainable system.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Principal ML Engineer / Engagement Lead · LinkedIn search: "Eliiza" "Machine Learning"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Silverpond</div>
+        <div class="company-type">Deep Learning Consultancy · Melbourne</div>
+        <div class="company-why">A deep-learning and computer-vision shop. His OpenCV and PyTorch background, plus a shipped multimodal app, line up with their project pipeline — and his engineering rigour is the thing consultancies need to actually deliver, not just demo.</div>
+        <div class="company-pain">Pain: a steady pipeline of CV/ML projects that need deployable delivery, not research notebooks.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Lead / Principal Engineer · LinkedIn search: "Silverpond" Melbourne</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Culture Amp</div>
+        <div class="company-type">People Analytics SaaS · Richmond</div>
+        <div class="company-why">Heavy on data and ML to turn employee feedback into product insight. His full-stack plus ML combination suits a team that has to productionise models into a SaaS, not just train them — and his Angular/GraphQL background matches their product stack.</div>
+        <div class="company-pain">Pain: turning analytics models into shipped, reliable in-product features at scale.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Manager (ML/Data) / Head of Data Science · "Culture Amp" "Machine Learning"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Zeller</div>
+        <div class="company-type">Fintech · Melbourne</div>
+        <div class="company-why">A fast-scaling payments business standing up data and ML for risk and product. His CI/CD, microservices and ML skills fit a company that has to build data capability while still shipping product weekly.</div>
+        <div class="company-pain">Pain: building data/ML capability quickly without slowing the core product down.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Head of Engineering / Data Lead · LinkedIn search: "Zeller" "Data" OR "Machine Learning"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Envato</div>
+        <div class="company-type">Creative Marketplace · Cremorne</div>
+        <div class="company-why">Runs ML for search and recommendations over a huge content catalogue. His recommendation-system project — a multi-factor scoring pipeline that hit 91% user satisfaction — is a direct analogue, and his full-stack background fits productionising it.</div>
+        <div class="company-pain">Pain: improving search and recommendation relevance at marketplace scale.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Manager (Search/ML) / Head of Data · "Envato" "Search" OR "Recommendation"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Pexa</div>
+        <div class="company-type">Property Tech · North Melbourne</div>
+        <div class="company-why">A regulated digital property-settlement platform investing in data and AI. His production-engineering discipline and testing rigour matter most in a high-trust, compliance-heavy environment — that's the version of "ship AI" they need.</div>
+        <div class="company-pain">Pain: adding AI and automation without breaking a regulated, high-trust system.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Head of Data / Engineering Manager · LinkedIn search: "Pexa" "Data" OR "AI"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge secondary">Tier 2 — Strong Secondary · 8 Companies</span>
+      <span class="tier-desc">Bigger product and data teams where a Head of Data or Engineering Manager still takes a warm, specific DM</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card secondary">
+        <div class="company-name">Carsales (CAR Group)</div>
+        <div class="company-type">Marketplace / ML · Richmond</div>
+        <div class="company-why">A mature ML team working on pricing, recommendations, and computer vision over vehicle listings. His CV background plus full-stack delivery fit a team scaling ML features across multiple products.</div>
+        <div class="company-pain">Pain: scaling ML features (pricing, CV, recommendations) reliably across the product suite.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: ML Engineering Manager / Data Science Lead · "carsales" "Machine Learning"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Airwallex</div>
+        <div class="company-type">Global Fintech · Collingwood</div>
+        <div class="company-why">Melbourne-HQ global fintech running fraud and risk ML on a large engineering platform. His microservices and CI/CD experience plus ML fit real-time, production-critical model work.</div>
+        <div class="company-pain">Pain: running fraud/risk models in real time, in production, at global scale.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Manager (Risk/ML) / Head of Data · "Airwallex" "Risk" OR "ML"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Judo Bank</div>
+        <div class="company-type">SME Neobank · Melbourne</div>
+        <div class="company-why">An SME-focused lender building data and ML for credit decisioning. His engineering discipline suits a regulated lender that needs models built carefully, not just quickly.</div>
+        <div class="company-pain">Pain: building credit data/ML capability while staying inside regulatory lines.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Head of Data / Data Science Lead · "Judo Bank" "Data Science"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Linktree</div>
+        <div class="company-type">Creator Platform · Collingwood</div>
+        <div class="company-why">A large creator platform using data and ML for personalisation and growth. His full-stack plus ML fits a fast product team building recommendation and personalisation features.</div>
+        <div class="company-pain">Pain: shipping personalisation/recommendation features across a huge user base.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Manager / Head of Data · "Linktree" "Machine Learning" OR "Data"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Redbubble (Articore)</div>
+        <div class="company-type">Marketplace / ML · Melbourne</div>
+        <div class="company-why">Marketplace running ML for search, recommendations, and content moderation. His recommendation and CV work maps onto their core ML problems.</div>
+        <div class="company-pain">Pain: search, recommendation and moderation models over a vast catalogue.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: ML / Data Engineering Manager · "Redbubble" OR "Articore" "Machine Learning"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">MYOB</div>
+        <div class="company-type">Business Software · Cremorne</div>
+        <div class="company-why">Embedding AI and automation into accounting and business software. His full-stack plus applied-AI profile fits productionising AI features inside established product lines.</div>
+        <div class="company-pain">Pain: shipping useful AI features into mature, widely-used products.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Manager (AI/Data) · "MYOB" "AI" OR "Data"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Up (Up Bank)</div>
+        <div class="company-type">Consumer Fintech · Collingwood</div>
+        <div class="company-why">A data-driven consumer banking product. His data plus engineering fit a team turning transaction data into smart, customer-facing features.</div>
+        <div class="company-pain">Pain: turning rich transaction data into reliable in-app intelligence.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Engineering Lead / Data Lead · "Up" bank Melbourne "Data"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Whispir</div>
+        <div class="company-type">Communications SaaS · Melbourne</div>
+        <div class="company-why">A communications-workflow SaaS adding intelligence and automation. His LLM and engineering combination fits building AI into messaging and workflow automation.</div>
+        <div class="company-pain">Pain: building genuinely useful AI/automation into comms workflows.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Head of Engineering / Product Engineering Lead · "Whispir" "Engineering"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge tertiary">Tier 3 — Apply via Job Boards · 4 Companies</span>
+      <span class="tier-desc">Enterprise — structured process, use SEEK and their careers page</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card tertiary">
+        <div class="company-name">SEEK</div>
+        <div class="company-type">Job Marketplace / AI · Cremorne</div>
+        <div class="company-why">Runs serious AI for job matching and search. A strong long-term fit for his AI-engineer profile, but hires through a structured process — go in warm.</div>
+        <div class="company-pain">Entry point: SEEK careers page + seek.com.au search "Machine Learning Engineer" / "AI Engineer". Get a referral from a SEEK ML engineer (Monash alumni first) before you apply.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">Telstra</div>
+        <div class="company-type">Telco / AI & Data · Melbourne</div>
+        <div class="company-why">A large AI and data organisation across network, service and product. Broad surface area for an applied AI engineer; structured hiring, so a referral matters.</div>
+        <div class="company-pain">Entry point: Telstra careers + SEEK "Data" / "AI". Referral via a Telstra data or Telstra Purple contact first.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">NAB</div>
+        <div class="company-type">Bank / AI & Data · Docklands</div>
+        <div class="company-why">A big bank investing heavily in AI and data. His engineering rigour suits a regulated environment; expect a formal pipeline.</div>
+        <div class="company-pain">Entry point: NAB careers "Machine Learning" / "Data Engineer". Secure a referral from a NAB data team member before applying.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">ANZ</div>
+        <div class="company-type">Bank / AI & Data · Docklands</div>
+        <div class="company-why">Active data and AI org (including its digital arm). Solid enterprise target for the analyst-to-engineer track; structured process.</div>
+        <div class="company-pain">Entry point: ANZ careers + LinkedIn Jobs "ML Engineer" / "Data Scientist". Referral via an ANZ data contact lifts response rate.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 03 — STAKEHOLDERS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Who Exactly to Reach Out To</h2>
+    <span class="section-sublabel">Stakeholder Map — Who Feels the Pain</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Golden Rule</div>
+    <p>Don't message HR first. HR doesn't feel the pain of an AI feature that won't ship — the person who owns that roadmap does. Go straight to whoever is accountable for getting AI/ML into production: a CTO at a startup, a Head of Data or Engineering Manager at a scale-up. They lose sleep over the prototype-to-production gap, and that gap is exactly what Jatin closes.</p>
+  </div>
+
+  <table class="stakeholder-table">
+    <thead>
+      <tr>
+        <th>Title / Role</th>
+        <th>Company Size</th>
+        <th>Why They're the Right Person</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CTO / Co-founder (Tech)</td>
+        <td>10–100 people</td>
+        <td>At AI startups, the CTO owns both the model and the deployment. Jatin's "build it and ship it" profile removes their single biggest hiring headache — they don't have to choose between a researcher and an engineer.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Head of AI / ML Lead</td>
+        <td>50–500 people</td>
+        <td>Owns the AI roadmap and is judged on shipped features, not papers. They need engineers who can take a model the last mile into production — Jatin's AWS deployment and testing record is the proof.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Engineering Manager (product team adding AI)</td>
+        <td>50–500 people</td>
+        <td>Running a product team being asked to bolt on GenAI. Wants someone who already knows the engineering side (CI/CD, microservices, testing) and can pick up the AI work — that's exactly Jatin's blend.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Head of Data / Data Platform Lead</td>
+        <td>100–1000 people</td>
+        <td>Owns the data and ML platform. Feels the pain of models that never make it past the notebook. Jatin's full-stack-to-deployment range is the missing link they often hire for.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Head of Product (AI features)</td>
+        <td>20–500 people</td>
+        <td>Owns the AI feature on the roadmap and the deadline attached to it. Cares less about tools, more about "can you get this live?" — frame outcomes, not stack.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Founding / Lead ML Engineer</td>
+        <td>10–200 people</td>
+        <td>Often the person who actually requests the headcount. A peer-level conversation here can turn into a referral straight past the queue.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Senior ML / AI Engineer (peer for referral)</td>
+        <td>Any size</td>
+        <td>Not a hiring decision-maker, but the fastest route to a warm intro. Approach as a peer asking how the team is structured — not as a candidate asking for a job. Monash alumni first.</td>
+        <td><span class="priority-dot dot-amber"></span>Medium</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- SECTION 04 — SEARCH TERMS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">LinkedIn Search Terms</h2>
+    <span class="section-sublabel">Exact Strings · Filter by Greater Melbourne</span>
+  </div>
+
+  <p style="font-size:13px; color:var(--cream3); margin-bottom:20px;">Use the LinkedIn search bar, select <strong style="color:var(--cream)">People</strong>, then filter <strong style="color:var(--cream)">Location: Greater Melbourne Area</strong>. For company-first: go to the company page and search their People tab. All strings below are copy-paste ready.</p>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 1 — Primary Decision-Makers</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"CTO" AI startup Melbourne</span>
+      <span class="search-term">"Head of AI" Melbourne</span>
+      <span class="search-term">"Head of Machine Learning" Melbourne</span>
+      <span class="search-term">"VP Engineering" AI Melbourne</span>
+      <span class="search-term">"Co-founder" "AI" Melbourne</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 2 — Hiring Managers</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"Engineering Manager" "Machine Learning" Melbourne</span>
+      <span class="search-term">"Head of Data Science" Melbourne</span>
+      <span class="search-term">"Data Platform Lead" Melbourne</span>
+      <span class="search-term">"AI Engineering Manager" Melbourne</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 3 — Sector-Specific</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"Machine Learning" fintech Melbourne</span>
+      <span class="search-term">"AI Engineer" healthtech Melbourne</span>
+      <span class="search-term">"Data Science" marketplace Melbourne</span>
+      <span class="search-term">"GenAI" OR "LLM" Melbourne</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Block 4 — Peer / Referral Targets</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"Machine Learning Engineer" Melbourne</span>
+      <span class="search-term">"AI Engineer" Monash Melbourne</span>
+      <span class="search-term">"Senior ML Engineer" Melbourne</span>
+    </div>
+  </div>
+
+  <div class="insight mt-4">
+    <div class="insight-label">Boolean Upgrade</div>
+    <p>Paste this into the People search: <strong>("Head of AI" OR "Head of Machine Learning" OR "ML Engineering Manager" OR "CTO") AND Melbourne</strong>. Then sort by connection level and work your 1st and 2nd connections first — especially Monash alumni, who give you a built-in reason to reach out. A warm second-degree intro beats a cold message every time.</p>
+  </div>
+</div>
+
+
+<!-- SECTION 05 — RESEARCH PROTOCOL -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">What to Check Before You Message Anyone</h2>
+    <span class="section-sublabel">10 Minutes. Do This Every Time.</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Simple Rule</div>
+    <p>"Hi, I'm an AI/ML Engineer looking for opportunities" gets ignored. "I saw you just launched an AI summarisation feature — I've shipped a Gemini multimodal app end to end and deployed an ML system on AWS, happy to share what I learned about reliability" gets a reply. The difference is ten minutes of research. The specific opener is the whole game.</p>
+  </div>
+
+  <ol class="protocol-steps">
+    <li class="protocol-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Open their LinkedIn profile. Click "Activity."</div>
+        <div class="step-body">Look for anything about AI roadmaps, a new ML/GenAI feature, a funding round, or a hiring post. If they've shared a post about adding AI to their product or struggling to hire ML talent, that's your opening line written for you. Note the exact phrase they used and mirror it back.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Go to their website. Look for AI features, model claims, and tech announcements.</div>
+        <div class="step-body">Scan the product pages and any "what's new" or engineering blog. Are they shipping AI features? Talking about LLMs, automation, recommendations, computer vision? If the marketing promises AI but the product feels thin, that's a team that has demos but no one shipping reliably — Jatin's exact value.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Check their jobs on SEEK and LinkedIn.</div>
+        <div class="step-body">Three scenarios: <strong>(1)</strong> an ML/AI role open 4+ weeks means they can't find the build-and-ship profile — lead with deployment. <strong>(2)</strong> hiring data engineers but no ML engineers means a gap Jatin fills — name it. <strong>(3)</strong> not hiring tech at all means go peer-to-peer for a referral, not a direct pitch.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Google the company name + "AI" + 2026.</div>
+        <div class="step-body">A funding announcement means they're scaling engineering — perfect timing. A press piece about an AI launch means they're under pressure to deliver more. A quote about "investing in AI" with no shipped product yet means they need the person who actually builds it. Each result is a different angle for line one.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Write one sentence before you open LinkedIn to write the message.</div>
+        <div class="step-body">Answer this on paper: <em>What's happening here right now that means they need someone who can do what Jatin does?</em> Examples: "They just launched an LLM feature and reliability is clearly rough." "They're hiring data engineers but have no one to put models into production." "They raised a round and need to ship the AI roadmap fast." That sentence becomes your first line — not a paragraph buried at the end.</div>
+      </div>
+    </li>
+  </ol>
+</div>
+
+
+<!-- SECTION 06 — TRIGGER SIGNALS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Green Lights — When a Company Is Ready for You</h2>
+    <span class="section-sublabel">6 Things to Look For. Spot One = Message Them Today.</span>
+  </div>
+
+  <p style="font-size:13px; color:var(--cream3); margin-bottom:20px;">When you see any of these six things, that company goes to the top of your list. It means right now — not in three months — there's a problem only Jatin's specific profile can solve.</p>
+
+  <div class="signal-grid">
+
+    <div class="signal-card">
+      <div class="signal-emoji">🚀</div>
+      <div class="signal-title">They just shipped an AI feature</div>
+      <div class="signal-body">A new chatbot, copilot, summariser or recommendation feature. Fresh launches are fragile — the team is firefighting reliability. That's where deployment and testing discipline matter.</div>
+      <div class="signal-example">"I saw the AI summariser you just launched — I've shipped a Gemini multimodal app end to end and lifted test coverage to 85% on production code. Reliability is the part I obsess over."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">📌</div>
+      <div class="signal-title">An ML/AI role open 4+ weeks</div>
+      <div class="signal-body">A role sitting open this long usually means they can't find someone who's both a real engineer and an ML person. That's the exact gap Jatin sits in.</div>
+      <div class="signal-example">"Noticed your ML Engineer role has been open a while — usually that means you need someone who can both build the model and ship it. I've deployed an ML system on AWS and run CI/CD across 4 microservices."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">💸</div>
+      <div class="signal-title">They just raised funding</div>
+      <div class="signal-body">A new round means an aggressive product roadmap and rapid hiring. Timing is everything — reach out while they're scaling the team, before the role is formally posted.</div>
+      <div class="signal-example">"Congrats on the raise — guessing the AI roadmap just got more ambitious. I build and deploy ML features end to end; happy to share where I'd start."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🗣️</div>
+      <div class="signal-title">A leader posted about AI / GenAI plans</div>
+      <div class="signal-body">A CTO or Head of Data writing about their AI roadmap, an LLM experiment, or how hard ML hiring is. They've told you the problem — answer it directly.</div>
+      <div class="signal-example">"Your post on getting LLMs into production hit home — that handoff is exactly what I do. Built a structured-prompt framework for a multimodal app and deployed it as a runnable product."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🧩</div>
+      <div class="signal-title">Hiring data engineers but no ML engineers</div>
+      <div class="signal-body">They're building the data plumbing but have no one to turn it into models in production. The next hire they'll need is exactly Jatin — get there first.</div>
+      <div class="signal-example">"Saw you're building out your data team — once the pipelines are in, the next gap is usually getting models live. That's my lane: I've deployed ML on AWS with the engineering to keep it reliable."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">⚙️</div>
+      <div class="signal-title">A model stuck in prototype</div>
+      <div class="signal-body">Any sign they've built a demo or proof-of-concept but it hasn't shipped — a blog post, a conference talk, a "coming soon" AI feature. Prototype-to-production is the death valley Jatin crosses.</div>
+      <div class="signal-example">"Looks like the AI feature is still in preview — the prototype-to-production jump is where most stall. I've made that jump: a FastAPI/AWS ML deployment with 91% user satisfaction in testing."</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SECTION 07 — MESSAGE TEMPLATES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Message Templates</h2>
+    <span class="section-sublabel">5 Templates · LinkedIn DM · Connection Note · Follow-Up</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">One Rule for Every Message</div>
+    <p>The message is about their world, not Jatin's background. Open with something specific you noticed about their company or situation. Name the exact problem that probably creates for them. Then — briefly — show you've already solved this. End with a low-friction ask. <strong>Their pain first. One proof point second. Simple ask third.</strong> Jatin's differentiator — he can build the model <em>and</em> ship it to production — is what almost no candidate at his level can claim, so let that do the heavy lifting.</p>
+  </div>
+
+  <!-- Template A -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template A — CTO / Head of AI at an AI-Native Company</div>
+        <div class="msg-subtitle">Use when: small AI startup, leader owns both model and deployment</div>
+      </div>
+      <div class="msg-char">Lead with the deployment gap. Be specific and technical.</div>
+    </div>
+    <div class="msg-body"><span class="placeholder">[CONNECTION REQUEST — 300 char max]</span>
+
+Hi <span class="placeholder">[First Name]</span>, saw <span class="placeholder">[their AI launch / roadmap post]</span> — the prototype-to-production jump is the part I work in. Monash Master of AI, plus 3 yrs shipping production code. Building and deploying LLM/ML features end to end. Melbourne-based, would love to connect.
+
+---
+
+<span class="placeholder">[DM — 2–3 days after connecting]</span>
+
+Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific trigger — e.g. you just shipped the AI summariser / posted about getting LLMs into prod]</span>.
+
+The hard part there is usually reliability — the demo works, but production is a different problem.
+
+That's the gap I work in. I built a Gemini-powered multimodal app end to end with a structured prompt framework, deployed a Python/FastAPI ML system on AWS, and spent 3 years writing the CI/CD and testing that keeps real products stable — 85% coverage, 40% fewer production defects.
+
+Melbourne, 485 full work rights, available now.
+
+Worth a 15-minute call?
+
+Jatin</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Line one is their launch, not his CV — it proves he did the research.</div>
+      <div class="msg-annotation-row">"Reliability" names the real pain behind every rushed AI launch.</div>
+      <div class="msg-annotation-row">One technical proof (end-to-end Gemini app + AWS deploy) plus one number — not the whole resume.</div>
+      <div class="msg-annotation-row">"15-minute call" is low friction; visa line removes the first objection upfront.</div>
+    </div>
+  </div>
+
+  <!-- Template B -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template B — Head of Data / Engineering Manager</div>
+        <div class="msg-subtitle">Use when: scale-up with a data/ML team, models stuck before production</div>
+      </div>
+      <div class="msg-char">Lead with delivery record. Two numbers. Real projects.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific observation — e.g. you're hiring data engineers / scaling the ML team]</span>.
+
+Two things usually bite at that stage: models that never make it past the notebook, and a delivery process that slows down as the team grows.
+
+I work on both. I deployed a recommendation system (Python/FastAPI on AWS, 91% user satisfaction across 1,500+ datasets) and built CI/CD across 4 microservices that cut manual release effort 60%. Master of AI from Monash, 3 years production engineering before that.
+
+The full-stack background means I can also wire the model into the product, not just hand it over.
+
+Melbourne, 485 full work rights, available now. Worth a quick conversation?
+
+Jatin</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Names two pains a data/eng lead recognises instantly.</div>
+      <div class="msg-annotation-row">Two numbers tied to real projects — deployment AND delivery process.</div>
+      <div class="msg-annotation-row">The full-stack line is the bonus differentiator most ML candidates can't offer.</div>
+    </div>
+  </div>
+
+  <!-- Template C -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template C — Non-Technical Leader (Head of Product / Founder)</div>
+        <div class="msg-subtitle">Use when: the AI feature is on the roadmap with a deadline, not a stack</div>
+      </div>
+      <div class="msg-char">No tools. No jargon. Lead with the outcome and the deadline risk.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific observation about their AI feature / roadmap]</span>.
+
+The usual blocker isn't the idea — it's getting the AI feature from "works in a demo" to "live, reliable, and not embarrassing in front of customers." That's the part that slips deadlines.
+
+I've taken AI products that whole distance: built them, shipped them, and made them dependable enough to put in front of real users, with a measurable 91% satisfaction on the last one.
+
+I'm not asking if you're hiring. I'm asking whether it's worth 15 minutes to talk about where the gap is.
+
+Jatin</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">No tool names — a product leader cares about outcomes and deadlines.</div>
+      <div class="msg-annotation-row">One number framed as user satisfaction, not technical delivery.</div>
+      <div class="msg-annotation-row">"Not asking if you're hiring" lowers the stakes and gets the reply.</div>
+    </div>
+  </div>
+
+  <!-- Template D -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template D — Senior ML Engineer / ML Lead (Peer Outreach for Referral)</div>
+        <div class="msg-subtitle">Use when: Reaching someone 1–2 levels above. Asking for insight, not a job.</div>
+      </div>
+      <div class="msg-char">Peer tone. No job ask. Ask for a conversation.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I came across your profile while researching <span class="placeholder">[company]</span> — I've been following what your team's building with <span class="placeholder">[specific: their LLM work / ML stack / product]</span>.
+
+I'm a Melbourne-based AI/ML engineer — PyTorch, LangChain, AWS — recently finished a Master of AI at Monash after 3 years in production engineering. Actively looking for my next move.
+
+Not asking you to hire me. Just genuinely curious how your team's structured and whether there are paths that don't always make it onto the job boards.
+
+Happy to grab a virtual coffee if useful.
+
+Jatin</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Peer framing — engineer to engineer, not candidate to gatekeeper.</div>
+      <div class="msg-annotation-row">The specific observation about their work proves it's not a mass message.</div>
+      <div class="msg-annotation-row">"Not asking you to hire me" makes a referral easy to give.</div>
+    </div>
+  </div>
+
+  <!-- Template E -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template E — Follow-Up (No Reply After 7 Days)</div>
+        <div class="msg-subtitle">Use when: First message ignored. Once only. Then move on.</div>
+      </div>
+      <div class="msg-char">Shorter than the first. No apology.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+Just following up in case my last message got buried.
+
+Melbourne-based AI/ML engineer — PyTorch, LangChain, AWS, 485 full work rights, available now. Recently deployed an ML system on AWS that hit 91% user satisfaction in testing.
+
+If the timing's off, no problem at all. If there's something worth exploring, I'm easy to reach.
+
+Jatin</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">"In case it got buried" — assumes good faith. No guilt. Easy to open and reply to.</div>
+      <div class="msg-annotation-row">Shorter than the first message. Confident people don't over-explain when following up.</div>
+      <div class="msg-annotation-row">Send this once. If no reply: mark as dead, move on. No third message. Ever.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- SECTION 08 — THE RULES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2 class="section-title">The Rules</h2>
+    <span class="section-sublabel">What Works. What Kills the Message.</span>
+  </div>
+
+  <div class="do-dont">
+    <div class="dd-card do">
+      <div class="dd-header">✓ Do This</div>
+      <div class="dd-body">
+        <ul>
+          <li>Reference something specific about their company or situation in line one. Every single time.</li>
+          <li>Match the message to the audience. CTO = the deployment/reliability gap. Head of Product = outcomes and deadlines. Peer ML engineer = how the team's structured, asking for insight not a job.</li>
+          <li>Use one number per message — 60% less release effort, 91% user satisfaction, or 85% test coverage. Each one tells the whole story.</li>
+          <li>Lead with "I can build the model AND ship it to production" when the company is mid-AI-launch. That's the differentiator no other candidate at his level has.</li>
+          <li>Connect first, DM 2–3 days later. A person who accepted your request is already warmer than a cold DM.</li>
+          <li>Follow up once at day 7. Then mark as dead and move on. Two messages maximum.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-card dont">
+      <div class="dd-header">✗ Never This</div>
+      <div class="dd-body">
+        <ul>
+          <li>"I hope this message finds you well" or "I am passionate about AI." Delete. Every time.</li>
+          <li>Listing every tool — Python, PyTorch, scikit-learn, LangChain, Hugging Face, Angular, GraphQL, FastAPI, AWS, Docker — in the message. Pick what's relevant to them. The rest goes on the resume.</li>
+          <li>Leading with "I am currently looking for opportunities." This centres you, not them. Their problem comes first.</li>
+          <li>Sending the same message to 50 people with only the name changed. People talk.</li>
+          <li>Calling himself "junior" or apologising for being a recent grad. Three years of production engineering and two shipped AI products is not junior work — don't frame it as one.</li>
+          <li>Sending a third follow-up. It signals desperation, not persistence.</li>
+          <li>Apologising for reaching out. Jatin is offering to solve a real problem. That needs no apology.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 09 — TRACKING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <h2 class="section-title">Tracking System</h2>
+    <span class="section-sublabel">Google Sheet · Update Daily</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Only Number That Matters Every Friday</div>
+    <p><strong>Reply rate.</strong> Below 15% means fix the message before sending more. Above 25% means it's working. Above 40% means the "build it and ship it" AI framing is landing perfectly. Fix the message before fixing the volume — one well-placed message to the right person beats ten generic ones to the wrong inbox.</p>
+  </div>
+
+  <table class="track-table">
+    <thead>
+      <tr>
+        <th>Person</th>
+        <th>Company</th>
+        <th>Title</th>
+        <th>Trigger Signal</th>
+        <th>Template</th>
+        <th>Date Sent</th>
+        <th>Status</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Priya N.</td>
+        <td>Heidi Health</td>
+        <td>Head of AI</td>
+        <td>Shipped new LLM scribe feature</td>
+        <td>A</td>
+        <td>14 Jul</td>
+        <td><span class="status-pill sp-sent">Sent</span></td>
+        <td>Led with reliability + end-to-end Gemini app angle</td>
+      </tr>
+      <tr>
+        <td>Tom B.</td>
+        <td>Eliiza</td>
+        <td>Principal ML Engineer</td>
+        <td>Hiring for client AI delivery</td>
+        <td>B</td>
+        <td>14 Jul</td>
+        <td><span class="status-pill sp-replied">Replied</span></td>
+        <td>Asked about AWS deploy work — sending TheRightEdu walkthrough, call booked Fri</td>
+      </tr>
+      <tr>
+        <td>Sarah L.</td>
+        <td>Zeller</td>
+        <td>Head of Engineering</td>
+        <td>Building out data/ML team</td>
+        <td>B</td>
+        <td>15 Jul</td>
+        <td><span class="status-pill sp-followup">Follow-Up Due</span></td>
+        <td>Template E. Follow up 22 Jul.</td>
+      </tr>
+      <tr>
+        <td>David R.</td>
+        <td>Carsales</td>
+        <td>Data Science Lead</td>
+        <td>Open ML role 5+ weeks</td>
+        <td>D</td>
+        <td>12 Jul</td>
+        <td><span class="status-pill sp-dead">No Reply</span></td>
+        <td>Followed up 19 Jul. Dead. Move on.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<div class="insight">
+  <div class="insight-label">The Mindset That Makes This Work</div>
+  <p>Jatin is not asking for an opportunity. He's offering something genuinely rare at his level — an engineer who spent three years shipping production code with real discipline (85% test coverage, CI/CD across 4 microservices) and then earned a Master of AI and shipped two working AI products, including a Gemini multimodal app deployed end to end and an ML recommendation system live on AWS. The market is full of AI candidates who can train a model in a notebook. It's almost empty of AI candidates who can also deploy it, test it, and keep it running in production. That's the positioning. That's the message. Own it without apology.</p>
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Ark<span>.</span></div>
+  <div class="footer-meta">Jatin Kumar Tuteja · Cold Outreach Playbook · Confidential · © 2026 Ark Abroad</div>
+</div>
+
+</div>
+</body>
+</html>
